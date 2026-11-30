@@ -1,8 +1,11 @@
 # Node modules
 node_modules/
+**/node_modules/
 
 # 환경 변수 파일
 .env
+.env.*
+!.env.example
 
 # VS Code 설정
 .vscode/
@@ -14,4 +17,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-/frontend/build/
+# 빌드파일
+frontend/build
+/build/
+
+# 루트 package-lock.json은 필수 업로드
+**/package-lock.backup.json
