@@ -42,7 +42,7 @@ jobs:
       - name: Build and Push Backend
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
-          ECR_REPOSITORY: trip-backend
+          ECR_REPOSITORY: trip/backend
           IMAGE_TAG: ${{ github.sha }}
         run: |
           docker build \
