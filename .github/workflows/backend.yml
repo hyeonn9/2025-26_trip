@@ -26,10 +26,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         
-      - name: Check GitHub Context
+      - name: Check OIDC Claims
+        env:
+          AUDIENCE: sts.amazonaws.com
         run: |
-          echo "Repository: $GITHUB_REPOSITORY"
-          echo "Ref: $GITHUB_REF"
+          TOKEN_JSON=$(curl -sS --fail \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$AUDIENCE")
+
+          ID_TOKEN=$(echo "$TOKEN_JSON" | jq -r '.value')
+
+          ID_TOKEN="$ID_TOKEN" node -e '
+            const payload = JSON.parse(
+              Buffer.from(process.env.ID_TOKEN.split(".")[1], "base64url").toString()
+            );
+
+            console.log("sub:", payload.sub);
+            console.log("aud:", payload.aud);
+            console.log("repository_id:", payload.repository_id);
+            console.log("repository_owner_id:", payload.repository_owner_id);
+          '
 
       #2. AWS OIDC 인증
       - name: Configure AWS
