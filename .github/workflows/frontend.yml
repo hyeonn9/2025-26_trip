@@ -1,0 +1,55 @@
+name: frontend CI/CD
+
+# Trigger
+on:
+  push:
+    branches: 
+      - main
+    paths:
+      - 'frontend/**'
+      - 'backend/package.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/frontend.yml'
+      
+permissions:
+  id-token: write
+  contents: read
+  
+# Jobs
+jobs:
+  ci: 
+    runs-on: ubuntu-latest
+
+    steps:
+      #1. GitHub 코드 가져오기
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      #2. AWS OIDC 인증
+      - name: Configure AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_FRONTEND_ROLE_ARN }}
+          aws-region: ap-northeast-2
+            
+      #3. ECR 로그인
+      - name: Login ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      #4. Docker Image 빌드 및 ECR Push
+      - name: Build and Push Backend
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REPOSITORY: trip/frontend
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build \
+            -f backend/Dockerfile \
+            -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG \
+            -t $ECR_REGISTRY/$ECR_REPOSITORY:latest \
+            .
+
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
