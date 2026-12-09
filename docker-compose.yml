@@ -1,9 +1,6 @@
 services:
   backend:
-    build:
-      context: .
-      dockerfile: backend/Dockerfile
-    image: trip-backend
+    image: 433213574721.dkr.ecr.ap-northeast-2.amazonaws.com/trip/backend:latest
     container_name: trip-backend
     restart: unless-stopped
     env_file:
@@ -12,10 +9,7 @@ services:
       - "8080"
 
   frontend:
-    build:
-      context: .
-      dockerfile: frontend/Dockerfile
-    image: trip-frontend
+    image: 433213574721.dkr.ecr.ap-northeast-2.amazonaws.com/trip/frontend:latest
     container_name: trip-frontend
     restart: unless-stopped
     ports:
