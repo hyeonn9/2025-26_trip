@@ -1,6 +1,6 @@
 services:
   backend:
-    image: 433213574721.dkr.ecr.ap-northeast-2.amazonaws.com/trip/backend:latest
+    image: ${ECR_REGISTRY}/trip/backend:latest
     container_name: trip-backend
     restart: unless-stopped
     env_file:
@@ -9,7 +9,7 @@ services:
       - "8080"
 
   frontend:
-    image: 433213574721.dkr.ecr.ap-northeast-2.amazonaws.com/trip/frontend:latest
+    image: ${ECR_REGISTRY}/trip/frontend:latest
     container_name: trip-frontend
     restart: unless-stopped
     ports:
