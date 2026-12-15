@@ -138,25 +138,21 @@
       <img src="https://github.com/reallies.png" width="100" /><br>
       <b>오현석</b><br>
       <sub>Backend</sub><br>
-      <a href="https://github.com/reallies">GitHub</a><br>
     </td>
     <td align="center">
       <img src="https://github.com/mamemomif.png" width="100" /><br>
       <b>강연수</b><br>
       <sub>UX / UI / Frontend</sub><br>
-      <a href="https://github.com/mamemomif">GitHub</a><br>
     </td>
     <td align="center">
       <img src="https://github.com/hyeonn9.png" width="100" /><br>
       <b>구정현</b><br>
       <sub>Backend / DB / EC2 배포</sub><br>
-      <a href="https://github.com/hyeonn9">GitHub</a><br>
     </td>
     <td align="center">
       <img src="https://github.com/gihwan1112.png" width="100" /><br>
       <b>김기환</b><br>
       <sub>Fullstack</sub><br>
-      <a href="https://github.com/gihwan1112">GitHub</a><br>
     </td>
   </tr>
 </table>
