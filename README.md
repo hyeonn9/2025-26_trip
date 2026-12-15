@@ -32,10 +32,10 @@
 
 | 이름 | 역할 | GitHub |
 |---|---|---|
-| 구정현 | Backend / DB / EC2 배포 | [hyeonn9](https://github.com/hyeonn9) |
-| 오현석 | Backend | [reallies](https://github.com/reallies) |
-| 김기환 | Fullstack | [gihwan1112](https://github.com/gihwan1112) |
-| 강연수 | UX / UI / Frontend | [mamemomif](https://github.com/mamemomif) |
+| 구정현 | Backend / DB / EC2 배포 |
+| 오현석 | Backend |
+| 김기환 | Fullstack |
+| 강연수 | UX / UI / Frontend |
 
 ---
 
