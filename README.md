@@ -1,6 +1,4 @@
-# 🧭 Travel Scheduler & Recommender
-
-### ⚔️ Team SLAY
+# 🧭 Travel Scheduler & Recommender - 인프라 재구축
 
 > AI 기반 여행 일정 추천 및 관리 · 공유 플랫폼
 
@@ -10,8 +8,13 @@
 
 > **여행 준비, SLAY와 함께면 충분해요.** 
 
-AI 여행지 추천부터 일정 · 지출 관리까지,  
-복잡한 과정을 간단하게 만들어주는 여행 전용 웹 플랫폼 **SLAY**
+4인 캡스톤디자인 프로젝트로 만든 여행 일정 웹서비스를
+**Docker · GitHub Actions(OIDC) · AWS ECR · EC2**로 다시 배포한 개인 프로젝트입니다
+
+- 서비스 개발(4인 팀): 2025.1.13 ~ 2025.5.30
+- 인프라 재구축(개인): 2026.11.4 ~ 2026.12.9
+
+이 저장소는 팀 프로젝트 원본을 Fork하여 인프라를 재구축한 것입니다.
 
 ---
 
@@ -289,28 +292,25 @@ npm run dev  # 또는 npm start
       <b>👑 오현석</b><br>
       <sub>Backend Developer</sub><br>
       <a href="https://github.com/reallies">GitHub</a><br>
-      <code>0323eric@naver.com</code>
     </td>
     <td align="center">
       <img src="https://github.com/mamemomif.png" width="100" /><br>
       <b>강연수</b><br>
       <sub>UX / UI / Frontend</sub><br>
       <a href="https://github.com/mamemomif">GitHub</a><br>
-      <code>yskang009@gmail.com</code>
     </td>
     <td align="center">
       <img src="https://github.com/hyeonn9.png" width="100" /><br>
       <b>구정현</b><br>
-      <sub>Backend / DB</sub><br>
+      <sub>Backend / DB / EC2 배포</sub><br>
       <a href="https://github.com/hyeonn9">GitHub</a><br>
       <code>1319ono@gmail.com</code>
     </td>
     <td align="center">
       <img src="https://github.com/gihwan1112.png" width="100" /><br>
       <b>김기환</b><br>
-      <sub>API / Deployment</sub><br>
+      <sub>Fu</sub><br>
       <a href="https://github.com/gihwan1112">GitHub</a><br>
-      <code>gihwan494@gmail.com</code>
     </td>
   </tr>
 </table>
