@@ -1,27 +1,32 @@
 # 🧭 Travel Scheduler & Recommender
-이 저장소는 팀 프로젝트 원본을 Fork하여 **인프라를 재구축**했습니다.
 > AI 기반 여행 일정 추천 및 관리 · 공유 플랫폼
 
 ![Thumbnail](docs/Thumbnail.png)
+4인 캡스톤으로 서비스를 개발하고(Part 1), 이후 배포 인프라를 혼자 다시 구축했습니다(Part 2).
+이 저장소는 팀 프로젝트 원본을 Fork해 Part 2를 진행한 것입니다.
 
 ## 프로젝트 개요
 
 > **여행 준비, SLAY와 함께면 충분해요.** 
 
-4인 캡스톤디자인 프로젝트로 만든 여행 일정 웹서비스를
-**Docker · GitHub Actions(OIDC) · AWS ECR · EC2**로 다시 배포한 개인 프로젝트입니다
-
-- 서비스 개발(4인 팀): 2025.1.13 ~ 2025.5.30
-- 인프라 재구축(개인): 2026.11.4 ~ 2026.12.9
+| | **Part 1. 서비스 개발** | **Part 2. 인프라 재구축** |
+|---|---|---|
+| 시기 | 2025.1 ~ 2025.5.30 (약 4개월) | 2026.11.4 ~ 2026.12.9 (약 5주) |
+| 인원 | 4인 팀 | 개인 |
+| 내 역할 | Backend API · DB 설계/구축, EC2 배포 | 설계 · 구축 · CI/CD · 트러블슈팅 |
+| 핵심 | Node.js/Express, Prisma, 소셜 로그인 + JWT, 외부 API 5종 | Docker, GitHub Actions(OIDC), AWS ECR, HTTPS |
+| 기록 | [서비스 개발 노션](https://app.notion.com/p/18f23cf10993800fb257e761be862c2f) | [인프라 재구축 노션](https://app.notion.com/p/3c539897470080e8860ef5e10dbaf71d) |
+ 
+---
 
 ---
 
 ## 핵심 요약
 
+- **컨테이너 구성**: Docker Compose로 Frontend(Nginx + React 빌드)와 Backend(Node.js/Express + Prisma)를 분리, DB는 외부 Supabase(PostgreSQL)
+- **HTTPS**: OAuth 콜백을 위해 DuckDNS + Let's Encrypt(Certbot) 적용, Host Nginx에서 TLS 종료
 - **장기 Access Key 없이 이미지 푸시**: GitHub Actions가 OIDC로 임시 자격증명을 받아 ECR에 이미지를 push (커밋 SHA 태그 + `latest`)
 - **권한 분리**: Frontend / Backend push Role과 EC2 pull Role을 분리하고, Trust Policy를 특정 저장소의 `main` 브랜치로 제한
-- **HTTPS**: OAuth 콜백을 위해 DuckDNS + Let's Encrypt(Certbot) 적용, Host Nginx에서 TLS 종료
-- **컨테이너 구성**: Docker Compose로 Frontend(Nginx + React 빌드)와 Backend(Node.js/Express + Prisma)를 분리, DB는 외부 Supabase(PostgreSQL)
 - **한계도 명시**: EC2 반영은 수동이며 롤백 검증은 하지 않았습니다. ([한계와 개선 계획](#한계와-개선-계획))
 
 
@@ -69,7 +74,7 @@
 - **인증**: OAuth 2.0 3종 + JWT(Access/Refresh) + Passport 전략 분리
 
 
-### ✔️ 핵심 기능
+###  핵심 기능
 
 | 기능                  | 설명                |
 | ------------------- | ----------------- |
@@ -121,7 +126,7 @@
 
 ---
 
-## 🧱 프로젝트 구조
+## 서비스 구조
 
 > SLAY의 전체 시스템 구조와 주요 구성 요소는 아래와 같습니다.
 
@@ -156,7 +161,3 @@
     </td>
   </tr>
 </table>
-
----
-
-> 👏 **"여행을 준비하는 모든 순간, SLAY가 함께합니다."**
