@@ -136,8 +136,8 @@
   <tr>
     <td align="center">
       <img src="https://github.com/reallies.png" width="100" /><br>
-      <b>👑 오현석</b><br>
-      <sub>Backend Developer</sub><br>
+      <b>오현석</b><br>
+      <sub>Backend</sub><br>
       <a href="https://github.com/reallies">GitHub</a><br>
     </td>
     <td align="center">
@@ -151,12 +151,11 @@
       <b>구정현</b><br>
       <sub>Backend / DB / EC2 배포</sub><br>
       <a href="https://github.com/hyeonn9">GitHub</a><br>
-      <code>1319ono@gmail.com</code>
     </td>
     <td align="center">
       <img src="https://github.com/gihwan1112.png" width="100" /><br>
       <b>김기환</b><br>
-      <sub>Fu</sub><br>
+      <sub>Fullstack</sub><br>
       <a href="https://github.com/gihwan1112">GitHub</a><br>
     </td>
   </tr>
