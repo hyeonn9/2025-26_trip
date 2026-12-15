@@ -1,10 +1,10 @@
-# 🧭 Travel Scheduler & Recommender - 인프라 재구축
-이 저장소는 팀 프로젝트 원본을 Fork하여 인프라를 재구축한 것입니다.
+# 🧭 Travel Scheduler & Recommender
+이 저장소는 팀 프로젝트 원본을 Fork하여 **인프라를 재구축**했습니다.
 > AI 기반 여행 일정 추천 및 관리 · 공유 플랫폼
 
 ![Thumbnail](docs/Thumbnail.png)
 
-## 📌 프로젝트 개요
+## 프로젝트 개요
 
 > **여행 준비, SLAY와 함께면 충분해요.** 
 
@@ -14,15 +14,20 @@
 - 서비스 개발(4인 팀): 2025.1.13 ~ 2025.5.30
 - 인프라 재구축(개인): 2026.11.4 ~ 2026.12.9
 
-
-
 ---
 
-## 🪄 주요 기능 한눈에 보기
+## 핵심 요약
 
-> 복잡한 앱 전전은 그만,  
-> **더 간편하게, 더 똑똑하게, 더 즐겁게**  
-> **SLAY**와 함께 가뿐한 여행을 시작하세요.
+- **장기 Access Key 없이 이미지 푸시**: GitHub Actions가 OIDC로 임시 자격증명을 받아 ECR에 이미지를 push (커밋 SHA 태그 + `latest`)
+- **권한 분리**: Frontend / Backend push Role과 EC2 pull Role을 분리하고, Trust Policy를 특정 저장소의 `main` 브랜치로 제한
+- **HTTPS**: OAuth 콜백을 위해 DuckDNS + Let's Encrypt(Certbot) 적용, Host Nginx에서 TLS 종료
+- **컨테이너 구성**: Docker Compose로 Frontend(Nginx + React 빌드)와 Backend(Node.js/Express + Prisma)를 분리, DB는 외부 Supabase(PostgreSQL)
+- **한계도 명시**: EC2 반영은 수동이며 롤백 검증은 하지 않았습니다. ([한계와 개선 계획](#한계와-개선-계획))
+
+
+
+
+
 
 ## ✨ 기능 상세 (Features in Depth)
 
@@ -53,36 +58,6 @@
 
 ### 🔐 소셜 로그인 & 인증
 - **Google · Naver · Kakao** 3종 OAuth 2.0 소셜 로그인(Passport)과 JWT 액세스/리프레시 토큰 기반 인증, 닉네임 설정·중복 확인을 제공합니다. (`authRoutes`, `ProviderType` enum)
-
----
-
-## 🗂️ 데이터 모델 (PostgreSQL · Prisma)
-
-총 **13개 모델**로 구성됩니다.
-
-| 도메인 | 모델 |
-| --- | --- |
-| 사용자/인증 | `User` (+ `ProviderType`) |
-| 일정 | `Trip`, `Day`, `DayPlace`, `Place`, `TripPlace` (+ `TripVisibility`·`CompanionType`·`ThemeType`·`PlaceType`) |
-| 경비 | `Expense` (+ `ExpenseType`) |
-| 협업 | `Friendship`(+`FriendshipStatus`), `TripInvitation`(+`InvitationStatus`) |
-| 소셜/기록 | `Post`, `Like`, `Comment` |
-| 준비 | `Checklist` |
-
-## 🔌 API 개요 (8개 라우트군)
-
-| 라우트 | 책임 |
-| --- | --- |
-| `authRoutes` | 소셜 로그인(Google/Naver/Kakao), 토큰 갱신·로그아웃, 닉네임 |
-| `tripRoutes` | 여행 생성/조회/수정/삭제, 내 여행·최근 여행 |
-| `scheduleRoutes` | 일자·장소 추가·재정렬·시간 배정, 경비 생성/정산 |
-| `checklistRoutes` | 준비물 체크리스트 CRUD |
-| `friendshipRoutes` | 친구 관계·동행 초대 |
-| `postRoutes` | 여행 기록 게시글·상세 |
-| `feedbackRoutes` | AI 일정 피드백 |
-| `openAIChat` | AI 장소 검색·여행 정보·세션 |
-
-> API 문서는 Swagger(`swagger-ui-express`)로 제공됩니다.
 
 ---
 
@@ -131,13 +106,6 @@
 
 ---
 
-## 🎥 시연 영상
-
-> 아래 링크를 통해 SLAY의 실제 사용 과정을 확인할 수 있습니다.
-
-🔗 [시연 영상 보러 가기](https://youtu.be/KaoIwXgxQhs)
-
----
 
 ## 🛠️ 기술 스택
 
@@ -161,127 +129,6 @@
 
 ---
 
-## 📦 프로젝트 실행 방법
-
-> SLAY 프로젝트를 로컬에서 실행해보고 싶다면 아래 절차에 따라 진행하세요.
-
-### 🧑‍💻 실행 환경
-
-- 개발 툴: **VSCode**
-- Node.js 18+  
-- npm 9+  
-- PostgreSQL (Supabase 사용 시 자동 연결)  
-- 프론트엔드: `localhost:3000`  
-- 백엔드: `localhost:8080`
-
-### 🗂️ 디렉토리 구조
-
-```bash
-/SLAY
-├── backend
-│ ├── .env
-│ ├── ...
-├── frontend
-│ ├── .env
-│ ├── ...
-├── package.json
-```
-
-### 🔐 환경 변수 설정
-#### 📁 `/backend/.env`
-```c
-//프론트엔드 URL (CORS 설정용)
-FRONTEND_URL=${APP_DOMAIN:-http://localhost}:3000 "개발: localhost:3000, 배포: https://your-app.com"
-
-//데이터베이스 (Supabase 사용 시)
-DATABASE_URL="supabase에서 생성"
-DIRECT_URL="supabase에서 생성"
-
-//JWT & 세션 (인증 관련)
-SESSION_SECRET=your-api-key
-JWT_SECRET=your-api-key
-JWT_REFRESH_SECRET=your-api-key
-
-//구글 로그인 (OAuth)
-GOOGLE_CLIENT_ID=your-api-key
-GOOGLE_CLIENT_SECRET=your-api-key
-
-//네이버 로그인 (OAuth)
-NAVER_CLIENT_ID=your-api-key
-NAVER_CLIENT_SECRET=your-api-key
-
-//카카오 로그인 (OAuth)
-KAKAO_CLIENT_ID=your-api-key
-
-//OpenAI API
-OPENAI_API_KEY=your-api-key
-
-//날씨 API (외부 서비스)
-WEATHER_API_KEY=your-api-key
-WEATHER_API_KEY2=your-api-key
-
-//구글 맵스 API
-GOOGLE_MAPS_API_KEY=your-api-key
-```
-
-#### 📁 `/frontend/.env`
-```c
-//백엔드 API URL
-REACT_APP_API_URL=${API_DOMAIN:-http://localhost}:8080 "개발: localhost:8080, 배포: https://api.your-app.com"
-
-//카카오맵 REST API 키
-REACT_APP_KAKAO_REST_API_KEY=your-api-key
-
-//카카오맵 JavaScript 키
-REACT_APP_KAKAO_JAVASCRIPT_KEY=your-api-key
-
-//날씨 API
-REACT_APP_WEATHER_API_KEY=your-api-key
-```
-
-### 🚀 실행 절차
-
-#### 1. 레포지토리 클론
-```bash
-git clone https://github.com/SLAY
-cd SLAY
-```
-
-#### 2. 백엔드 실행
-```bash
-cd backend
-
-# 패키지 설치
-npm install
-
-# Prisma 설정
-npx prisma generate
-
-# 서버 실행
-npm start
-```
-
-#### 3. 프론트엔드 실행
-```bash
-cd frontend
-npm install
-```
-
-#### 4. 개발 서버 실행
-```bash
-# 루트 디렉토리에서
-cd ..
-npm install # 또는 npm i
-npm run build
-npm run dev  # 또는 npm start
-```
-
-### 💡 참고 사항
-- 백엔드: localhost:8080, 프론트엔드: localhost:3000에서 실행됩니다.
-- .env 파일은 /backend, /frontend 디렉토리에 각각 생성해야 합니다.
-- Supabase를 사용하는 경우 DATABASE_URL과 DIRECT_URL은 Supabase 콘솔에서 복사해 입력합니다.
-
----
 
 ## 👥 팀 소개
 
