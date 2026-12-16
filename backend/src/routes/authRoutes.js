@@ -5,7 +5,7 @@ const passport = require("../config/passport");
 const router = express.Router();
 const prisma = require("../../prisma/prismaClient");
 const { authenticateJWT } = require("../middleware/authMiddleware");
-
+const { generateAccessToken, verifyRefreshToken } = require("../services/jwtService");
 // (공통) 로그인 처리 함수
 const handleAuthCallback = async (req, res) => {
   try {
