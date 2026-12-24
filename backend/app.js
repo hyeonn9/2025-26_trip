@@ -60,7 +60,11 @@ const openAIChatbot = require('./src/routes/openAIChat');
 app.use('/chatbot', openAIChatbot);
 
 //인증된 사용자만 프로필 접근 가능
-app.get("/profile", authenticateJWT, (req, res) => res.json(req.user));
+app.get("/profile", authenticateJWT, (req, res) => {
+    const {user_id, provider, nickname, image_url} = req.user;
+    res.json({ user_id, provider, nickname, image_url });
+  }
+);
 
 //여행&일정 추가
 const scheduleRoutes = require("./src/routes/scheduleRoutes");
