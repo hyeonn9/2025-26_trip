@@ -23,3 +23,9 @@ frontend/build
 
 # 루트 package-lock.json은 필수 업로드
 **/package-lock.backup.json
+
+# terraform 관련 파일
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars

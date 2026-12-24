@@ -16,7 +16,7 @@ const authenticateJWT = async (req, res, next) => {
     req.user = foundUser;
     next();
   } catch (error) {
-    return res.status(403).json({ message: "accessToken 만료됨" });
+    return res.status(401).json({ message: "Access Token 만료됨" });
   }
 };
 

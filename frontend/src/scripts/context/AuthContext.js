@@ -28,7 +28,7 @@ export const AuthProvider = ({ children }) => {
         credentials: "include",
       });
 
-      if (res.status === 403) {
+      if (!res.ok) {
         console.log("RefreshToken 만료됨, 로그인 필요");
         setIsLoggedIn(false);
         setUser(null);
@@ -51,16 +51,7 @@ export const AuthProvider = ({ children }) => {
         credentials: "include",
       });
 
-      if (res.status === 401) {
-        const hasToken = hasAccessToken();
-        console.log("401 Unauthorized - accessToken 존재 여부:", hasToken);
-        if (!hasToken) {
-          console.log("자동 로그인 불가능, 로그인 필요");
-          setIsLoggedIn(false);
-          setUser(null);
-          return;
-        }
-
+      if (res.status === 401) { // accessToken 없을 때
         // AccessToken 재발급 시도
         const refreshed = await refreshAccessToken();
         if (!refreshed) {
