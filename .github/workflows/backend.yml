@@ -62,7 +62,7 @@ jobs:
           CMD_ID=$(aws ssm send-command \
             --instance-ids "$INSTANCE_ID" \
             --document-name AWS-RunShellScript \
-            --parameters 'commands=["/home/ubuntu/2025-26_trip/deploy.sh"]' \
+            --parameters 'commands=["/home/ubuntu/2025_planning_trip/deploy.sh"]' \
             --query Command.CommandId --output text)
 
           for i in $(seq 1 60); do
